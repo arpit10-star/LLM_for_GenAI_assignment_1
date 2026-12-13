@@ -1,17 +1,17 @@
-# LLM_for_GenAI_assignment_1
+# LLM for GenAI: Assignment 1
 
-## Assignment 1A
+## Assignment 1A (Variant 4, Clinical Protocol Lookup Assistant)
 
-The `assignment_1a_data` folder contains the 27 cleaned texts and 1,200 instruction pairs generated from the included PDFs with CPU-only preprocessing. It also contains the 960-example training and 240-example evaluation splits.
+Contents:
 
-Open `LLM_For_GenAI_A1.ipynb` in Colab and select a CUDA GPU runtime. Put the clinical PDFs from `Raw_dataset` in `MyDrive/LLM_For_GenAI_Clinical_data`, or set `PDF_DIR` to their location. Run the notebook from top to bottom. Qwen is downloaded in the Colab runtime, so a local model installation is unnecessary.
+- `LLM_For_GenAI_A1.ipynb`: the full pipeline (A1 extraction and cleaning, A2 tokenization and packing, A3 architecture audit, A4 CPT, A5 perplexity and forgetting, B1 instruction dataset, B2 QLoRA Adapter B, B3 comparison), with inferences after every step.
+- `Raw_dataset/`: the 27 source PDFs (19 NICE, 8 WHO).
+- `assignment_1a_data/domain_corpus/*.txt`: the 27 cleaned documents produced by A1.
+- `assignment_1a_data/clinical_qa_pairs.jsonl`: 135 curated question-answer pairs (5 per source document, each ending with the Variant 4 disclaimer). B1 checks them and writes `instruction_dataset.jsonl` plus the 108 / 27 training and evaluation splits.
 
-The notebook prints the path to its timestamped Drive run folder. That folder contains the cleaned texts, instruction dataset, checkpoints, loss plot, and evaluation tables. Review the generated comparison tables and write the qualitative observations in the notebook before saving it with outputs.
+### Running it
 
-Download the saved notebook from Colab and export its HTML with:
+1. Open `LLM_For_GenAI_A1.ipynb` in Colab and choose *Runtime > Change runtime type > T4 GPU*.
+2. Choose *Runtime > Run all* and allow Google Drive access when asked.
 
-```sh
-jupyter nbconvert --to html LLM_For_GenAI_A1.ipynb
-```
-
-Submit the saved notebook, the HTML export, `instruction_dataset.jsonl`, and `domain_corpus/*.txt`. Use the data from the same run if you change the PDFs or preprocessing settings.
+The setup cell clones this repository into `/content`, so the PDFs and the Q&A file come from GitHub and nothing has to be uploaded. Qwen2.5-0.5B is downloaded from Hugging Face. Every run writes to a new timestamped folder under `MyDrive/LLM_For_GenAI_Assignment_1A/`, so no earlier checkpoint or result is reused. The last cell collects the submission files into `submission/` in that folder and can export the HTML.
